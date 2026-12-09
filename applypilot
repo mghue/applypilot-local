@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+APP_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export APPLYPILOT_DIR="${APPLYPILOT_DIR:-$APP_ROOT/data}"
+export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$APP_ROOT/.browsers}"
+export APPLYPILOT_AGENT="${APPLYPILOT_AGENT:-codex}"
+export PATH="$PATH:/opt/homebrew/bin:/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS"
+exec "$APP_ROOT/.venv/bin/applypilot" "$@"
